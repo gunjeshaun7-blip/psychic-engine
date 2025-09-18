@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Voucher / Competition Signup</title>
+  <meta name="description" content="Enter our competition for a chance to win!" />
+  <style>
+    :root{--accent:#6C63FF;--bg:#0f1724;--card:#0b1220;--muted:#9aa4b2}
+    *{box-sizing:border-box}
+    body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial;background:linear-gradient(180deg,#071021 0%,#071728 100%);color:#e6eef6;display:flex;align-items:center;justify-content:center;min-height:100vh;padding:24px}
+    .container{width:100%;max-width:980px}
+    header{display:flex;align-items:center;gap:16px;margin-bottom:18px}
+    header .logo{width:56px;height:56px;border-radius:12px;background:linear-gradient(135deg,var(--accent),#00b3ff);display:flex;align-items:center;justify-content:center;font-weight:700}
+    .card{background:rgba(255,255,255,0.03);border-radius:14px;padding:20px;box-shadow:0 8px 30px rgba(2,6,23,0.6)}
+    .grid{display:grid;grid-template-columns:1fr 380px;gap:18px}
+    @media (max-width:880px){.grid{grid-template-columns:1fr}}
+    h1{margin:0 0 8px;font-size:22px}
+    p.lead{margin:0;color:var(--muted)}
+    .hero{padding:18px;border-radius:10px;background:linear-gradient(180deg,rgba(108,99,255,0.06),transparent)}
+    .rules{margin-top:14px;color:var(--muted);font-size:14px}
+    form{display:flex;flex-direction:column;gap:10px}
+    label{font-size:13px;color:var(--muted)}
+    input[type=text],input[type=email],textarea,select{width:100%;padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.06);background:transparent;color:inherit}
+    textarea{min-height:120px;resize:vertical}
+    .row{display:flex;gap:10px}
+    .row .col{flex:1}
+    .btn{display:inline-flex;align-items:center;gap:10px;padding:10px 14px;border-radius:10px;border:0;cursor:pointer;background:var(--accent);color:white;font-weight:600}
+    .small{font-size:13px;color:var(--muted)}
+    .success{padding:12px;border-radius:8px;background:rgba(34,197,94,0.12);color:#bbf7d0}
+    .share{display:flex;gap:8px;align-items:center;margin-top:8px}
+    .linkbox{flex:1;padding:8px;border-radius:8px;background:rgba(255,255,255,0.03);font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    .footer{margin-top:12px;color:var(--muted);font-size:13px}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="logo">V</div>
+      <div>
+        <div style="font-weight:700">Voucher Giveaway</div>
+        <div style="color:var(--muted);font-size:13px">Collect entries and notify winners automatically</div>
+      </div>
+    </header>
+
+    <div class="card">
+      <div class="grid">
+        <div>
+          <div class="hero">
+            <h1>Enter to win our grand prize 🎉</h1>
+            <p class="lead">Fill the form to enter. We'll collect entries and email you when you win. No purchase required.</p>
+            <div class="rules">
+              <strong>Prize:</strong> One grand voucher worth R5,000.<br>
+              <strong>Eligibility:</strong> South Africa residents only. By entering you accept the terms and consent to being contacted.
+            </div>
+          </div>
+
+          <div style="margin-top:14px">
+            <h3 style="margin:0 0 8px">How it works</h3>
+            <ol style="margin:0 0 12px 18px;color:var(--muted)">
+              <li>Share the link with friends to increase exposure.</li>
+              <li>Entries are stored via Formspree (or Netlify Forms if you prefer).</li>
+              <li>You (the site owner) receive emails for each entry.</li>
+            </ol>
+            <div class="small">Important: Replace the placeholder form endpoint with your own Formspree form ID (instructions in the setup section).</div>
+          </div>
+        </div>
+
+        <aside>
+          <form id="entryForm" class="card" method="POST" action="https://formspree.io/f/YOURENDPOINTHERE">
+            <!-- Replace action with your Formspree endpoint -->
+            <h2 style="margin:0 0 10px">Sign up</h2>
+
+            <label for="name">Full name</label>
+            <input id="name" name="name" type="text" required />
+
+            <label for="email">Email address</label>
+            <input id="email" name="email" type="email" required />
+
+            <label for="phone">Phone (optional)</label>
+            <input id="phone" name="phone" type="text" />
+
+            <label for="country">Country</label>
+            <select id="country" name="country" required>
+              <option value="South Africa">South Africa</option>
+              <option value="Other">Other</option>
+            </select>
+
+            <label for="comment">Why should you win? (optional)</label>
+            <textarea id="comment" name="comment" placeholder="Tell us in a few words..."></textarea>
+
+            <label class="small"><input type="checkbox" name="consent" required /> I agree to be contacted about this competition.</label>
+
+            <button class="btn" type="submit">Enter Giveaway</button>
+
+            <div id="message" style="margin-top:10px;display:none"></div>
+          </form>
+
+          <div style="margin-top:12px">
+            <div style="font-weight:600;margin-bottom:6px">Share this page</div>
+            <div class="share">
+              <div id="pageLink" class="linkbox">https://yourdomain.example/</div>
+              <button class="btn" id="copyBtn" style="padding:8px 10px;font-size:13px">Copy</button>
+            </div>
+
+            <div class="footer">Host on GitHub Pages or Netlify for a free link. See the setup section in this file.</div>
+          </div>
+        </aside>
+      </div>
+
+      <div style="margin-top:14px;color:var(--muted);font-size:13px">
+        <strong>Security note:</strong> This page is a static site that uses a third-party form endpoint to capture entries. Do not collect highly sensitive data without secure server-side storage.
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const form = document.getElementById('entryForm');
+    const msg = document.getElementById('message');
+    const copyBtn = document.getElementById('copyBtn');
+    const pageLink = document.getElementById('pageLink');
+
+    pageLink.textContent = window.location.href;
+
+    copyBtn.addEventListener('click', async ()=>{
+      try{
+        await navigator.clipboard.writeText(pageLink.textContent);
+        copyBtn.textContent = 'Copied!';
+        setTimeout(()=>copyBtn.textContent='Copy',1600);
+      }catch(e){alert('Unable to copy — just select and copy the link')}
+    });
+
+    form.addEventListener('submit', async (e)=>{
+      e.preventDefault();
+      msg.style.display='none';
+      const data = new FormData(form);
+      const endpoint = form.action;
+
+      if(!endpoint || endpoint.includes('YOURENDPOINTHERE')){
+        msg.style.display='block';
+        msg.className='success';
+        msg.textContent = 'Please configure your form endpoint before going live.';
+        return;
+      }
+
+      try{
+        const res = await fetch(endpoint, {
+          method: 'POST',
+          headers: { 'Accept': 'application/json' },
+          body: data
+        });
+        if(res.ok){
+          msg.style.display='block';
+          msg.className='success';
+          msg.textContent='Thanks — your entry was received!';
+          form.reset();
+        }else{
+          const json = await res.json().catch(()=>null);
+          msg.style.display='block';
+          msg.className='success';
+          msg.textContent = json && json.error ? ('Error: ' + json.error) : 'Submission failed — please try again later.';
+        }
+      }catch(err){
+        msg.style.display='block';
+        msg.className='success';
+        msg.textContent='Network error — unable to submit. Check your endpoint and internet connection.';
+      }
+    });
+  </script>
+</body>
+</html>
